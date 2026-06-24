@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraStudy — Modern Study Planner & Productivity Hub</title>
+  <meta name="description" content="Organize your study tasks, track your streak, monitor your progress, and optimize your productivity with a clean, modern, and beautiful dashboard.">
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons (development CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Style Sheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Confetti Canvas overlay for celebrations -->
+  <div id="confetti-container" class="confetti-container"></div>
+
+  <div class="app-container">
+    
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <i data-lucide="graduation-cap"></i>
+        </div>
+        <div>
+          <h1>AuraStudy</h1>
+          <p class="subtitle">Streamline your academic success</p>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <!-- Date display -->
+        <div class="date-display">
+          <i data-lucide="calendar"></i>
+          <span id="current-date">June 23, 2026</span>
+        </div>
+        
+        <!-- Light/Dark Mode Toggle -->
+        <button id="theme-toggle" class="btn-icon" aria-label="Toggle Theme" title="Toggle Theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD STATS -->
+    <section class="dashboard-grid">
+      <!-- Total Tasks Card -->
+      <div class="stat-card" id="card-total">
+        <div class="stat-icon icon-blue">
+          <i data-lucide="book-open"></i>
+        </div>
+        <div class="stat-info">
+          <h3>Total Tasks</h3>
+          <p class="stat-value" id="val-total">0</p>
+        </div>
+        <div class="card-glow"></div>
+      </div>
+
+      <!-- Completed Tasks Card -->
+      <div class="stat-card" id="card-completed">
+        <div class="stat-icon icon-green">
+          <i data-lucide="check-circle-2"></i>
+        </div>
+        <div class="stat-info">
+          <h3>Completed</h3>
+          <p class="stat-value" id="val-completed">0</p>
+        </div>
+        <div class="card-glow"></div>
+      </div>
+
+      <!-- Pending Tasks Card -->
+      <div class="stat-card" id="card-pending">
+        <div class="stat-icon icon-yellow">
+          <i data-lucide="clock"></i>
+        </div>
+        <div class="stat-info">
+          <h3>Pending</h3>
+          <p class="stat-value" id="val-pending">0</p>
+        </div>
+        <div class="card-glow"></div>
+      </div>
+
+      <!-- Study Streak Card -->
+      <div class="stat-card" id="card-streak">
+        <div class="stat-icon icon-orange">
+          <i data-lucide="flame"></i>
+        </div>
+        <div class="stat-info">
+          <h3>Study Streak</h3>
+          <p class="stat-value" id="val-streak">0</p>
+          <span class="stat-sub" id="streak-sub">No streak yet</span>
+        </div>
+        <div class="card-glow"></div>
+      </div>
+    </section>
+
+    <!-- PROGRESS PROGRESS BAR -->
+    <div class="progress-bar-card">
+      <div class="progress-header">
+        <span class="progress-title">Overall Progress</span>
+        <span id="progress-percent" class="progress-percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- MAIN APP GRID -->
+    <div class="main-grid">
+      
+      <!-- LEFT COLUMN: ADD TASK FORM -->
+      <aside class="sidebar-panel">
+        <div class="glass-card form-container">
+          <div class="card-header">
+            <i data-lucide="plus-circle" class="header-icon text-indigo"></i>
+            <h2>Add Study Task</h2>
+          </div>
+          
+          <form id="task-form">
+            <!-- Task Title -->
+            <div class="form-group">
+              <label for="task-title">Task Title</label>
+              <input type="text" id="task-title" placeholder="e.g., Read Chapter 4 of Chemistry" required>
+            </div>
+            
+            <!-- Subject Field -->
+            <div class="form-group">
+              <label for="task-subject">Subject</label>
+              <input type="text" id="task-subject" placeholder="e.g., Chemistry, Calculus, History" required>
+            </div>
+            
+            <!-- Due Date & Priority Grid -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="task-due">Due Date</label>
+                <input type="date" id="task-due" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="task-priority">Priority</label>
+                <select id="task-priority" required>
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn-primary">
+              <i data-lucide="sparkles"></i>
+              Add to Schedule
+            </button>
+          </form>
+        </div>
+
+        <!-- Quick Subject Stats / Tags Summary -->
+        <div class="glass-card stats-summary-card">
+          <div class="card-header">
+            <i data-lucide="bar-chart-3" class="header-icon text-purple"></i>
+            <h2>Subject Distribution</h2>
+          </div>
+          <div id="subject-distribution-list" class="subject-dist-list">
+            <p class="empty-state-text">No active subjects</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: FILTERS & TASK LIST -->
+      <section class="tasks-panel">
+        <!-- Control Bar -->
+        <div class="glass-card controls-card">
+          <div class="search-sort-row">
+            <!-- Search -->
+            <div class="search-wrapper">
+              <i data-lucide="search" class="search-icon"></i>
+              <input type="text" id="search-input" placeholder="Search tasks or subjects...">
+            </div>
+            
+            <!-- Sort dropdown -->
+            <div class="sort-wrapper">
+              <label for="sort-select"><i data-lucide="arrow-up-down"></i> Sort:</label>
+              <select id="sort-select">
+                <option value="due-asc">Due Date (Soonest)</option>
+                <option value="due-desc">Due Date (Latest)</option>
+                <option value="priority-desc">Priority (High to Low)</option>
+                <option value="priority-asc">Priority (Low to High)</option>
+                <option value="created-desc" selected>Date Added (Newest)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Filters Row -->
+          <div class="filters-row">
+            <div class="filter-group">
+              <span class="filter-label">Status:</span>
+              <div class="filter-chips" id="status-chips">
+                <button class="chip active" data-status="all">All</button>
+                <button class="chip" data-status="pending">Pending</button>
+                <button class="chip" data-status="completed">Completed</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label">Priority:</span>
+              <div class="filter-chips" id="priority-chips">
+                <button class="chip active" data-priority="all">All</button>
+                <button class="chip" data-priority="high">High</button>
+                <button class="chip" data-priority="medium">Medium</button>
+                <button class="chip" data-priority="low">Low</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Task List Container -->
+        <div id="tasks-list" class="tasks-list">
+          <!-- Dynamically populated via JS -->
+          <div class="empty-state">
+            <div class="empty-state-icon">
+              <i data-lucide="clipboard-list"></i>
+            </div>
+            <h3>No tasks found</h3>
+            <p>Add some tasks to get started, or change your search/filters!</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="app-footer-note">
+      <p>AuraStudy &copy; 2026. Made for high achievers. Persistence is key.</p>
+    </footer>
+
+  </div>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- JavaScript file -->
+  <script src="app.js"></script>
+</body>
+</html>
